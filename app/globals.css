@@ -323,12 +323,12 @@ img { display: block; max-width: 100%; }
 .reasons-grid li span { color: var(--accent-dark); font: 10px ui-monospace, monospace; }
 .reasons-grid li p { margin: 0; font-size: clamp(1.3rem, 2vw, 2.1rem); letter-spacing: -.03em; }
 .about-preview { padding-block: clamp(100px, 12vw, 180px); }
-.about-grid { display: grid; grid-template-columns: .55fr 1.55fr .5fr; gap: clamp(30px, 6vw, 90px); }
+.about-grid { display: grid; grid-template-columns: .4fr 1.4fr .8fr; gap: clamp(30px, 6vw, 90px); }
 .about-grid h2 { max-width: 980px; margin: 0; font-size: clamp(2.8rem, 5.1vw, 5.6rem); line-height: .92; letter-spacing: -.058em; }
 .about-grid > div:nth-child(2) > p { max-width: 700px; color: #5f635d; font-size: 1.08rem; }
-.about-signature { min-height: 260px; position: relative; display: grid; place-items: center; border: 1px solid var(--line); background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; }
-.about-signature span { font-family: var(--font-serif); font-size: 5rem; font-style: italic; color: var(--accent-dark); }
-.about-signature i { position: absolute; width: 90px; height: 90px; border: 1px solid var(--accent); border-radius: 50%; }
+.portrait { align-self: start; width: 100%; max-width: 420px; overflow: hidden; border: 1px solid var(--line); background: #f1ece1; isolation: isolate; }
+/* The photo has a white background: multiply lets the frame colour show through it. */
+.portrait img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 /* Internal pages */
 .page-hero { padding: 180px 0 100px; background: var(--ink); color: var(--ivory); }
 .page-hero-grid { display: grid; grid-template-columns: .45fr 2.2fr .55fr; gap: clamp(30px, 6vw, 90px); align-items: end; }
@@ -359,7 +359,7 @@ img { display: block; max-width: 100%; }
 .about-lead h2 { margin: 40px 0 0; font-size: clamp(2.7rem, 4.5vw, 5rem); line-height: .92; letter-spacing: -.055em; }
 .about-copy { color: #555952; font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
 .about-copy p { margin: 0 0 28px; }
-.values-panel { grid-column: 2; display: grid; grid-template-columns: .5fr 1fr; gap: 30px; margin-top: 20px; }
+.values-panel { grid-column: 2; display: grid; grid-template-columns: .8fr 1fr; gap: 30px; margin-top: 20px; }
 .values-panel ul { margin: 0; padding: 0; list-style: none; }
 .values-panel li { display: grid; grid-template-columns: 50px 1fr; padding: 19px 0; border-top: 1px solid var(--line); }
 .values-panel li:last-child { border-bottom: 1px solid var(--line); }
@@ -476,7 +476,7 @@ body:has(.contact-start-section) .site-footer { padding-top: clamp(58px, 5vw, 74
   .services-heading { position: static; }
   .method-grid { grid-template-columns: repeat(2, 1fr); }
   .about-grid { grid-template-columns: .4fr 1.6fr; }
-  .about-signature { grid-column: 2; }
+  .portrait { grid-column: 2; }
   .page-hero-grid { grid-template-columns: .5fr 2fr; }
   .page-hero-meta { grid-column: 2; }
   .offer-row { grid-template-columns: 50px 1fr; }
@@ -485,6 +485,7 @@ body:has(.contact-start-section) .site-footer { padding-top: clamp(58px, 5vw, 74
   .scope-note div > p:last-child { grid-column: 2; }
   .about-page { grid-template-columns: 1fr; }
   .values-panel { grid-column: 1; }
+  .values-panel .portrait { grid-column: auto; }
   .working-grid { grid-template-columns: repeat(2, 1fr); }
   .project-title-grid { grid-template-columns: 1fr; gap: 30px; }
   .project-facts dl { grid-template-columns: repeat(2, 1fr); gap: 25px 15px; }
@@ -521,7 +522,7 @@ body:has(.contact-start-section) .site-footer { padding-top: clamp(58px, 5vw, 74
   .method-card { min-height: 0; }
   .method-card-top { margin-bottom: 28px; }
   .about-grid { grid-template-columns: 1fr; }
-  .about-signature { grid-column: 1; }
+  .portrait { grid-column: 1; max-width: none; }
   .about-grid h2 { font-size: clamp(2.55rem, 12vw, 4.2rem); }
   .floating-contact { right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   .floating-contact-trigger { min-width: 54px; width: 54px; min-height: 54px; padding: 0; }

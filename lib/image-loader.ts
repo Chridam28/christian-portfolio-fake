@@ -5,6 +5,7 @@
 const VERSION = '2';
 
 export default function imageLoader({ src, width }: { src: string; width: number; quality?: number }) {
+  if (src === '/christian-dambrosio.webp') return width <= 640 ? '/christian-dambrosio-640.webp' : src;
   if (!src.startsWith('/projects/') || !src.endsWith('.webp')) return src;
   let file = src;
   if (width <= 720) file = src.replace(/\.webp$/, '-720.webp');

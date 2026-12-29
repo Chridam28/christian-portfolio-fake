@@ -14,10 +14,10 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
   const t = lang === 'en'
     ? {
       title: <>Clear prices,<br /><em>agreed upfront.</em></>,
-      intro: 'Choose a package, send me your copy and images, and within 48 hours you’ll see the first working demo of your website.',
+      intro: 'Choose a package and send me your copy and images: you’ll see the first working demo within 48 hours.',
       planLabel: 'Annual care plan · €350/year',
       planTitle: <>Want to change something? <em>Message me and it’s done.</em></>,
-      planText: 'All year round, content edits are included: copy, images, posts and existing pages. No quote every time, no dashboard to learn. Only major work, such as new features or a redesign, is quoted separately.',
+      planText: 'All year round, I update copy, images, posts and existing pages at no extra cost. New features and redesigns are quoted separately.',
       planList: 'The plan also covers',
       cta: 'Get a quote',
       recommended: 'Recommended',
@@ -34,10 +34,10 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
     }
     : {
       title: <>Prezzi chiari,<br /><em>decisi prima.</em></>,
-      intro: 'Scegli il pacchetto, mi mandi testi e immagini e in 48 ore vedi la prima demo funzionante del tuo sito.',
+      intro: 'Scegli il pacchetto e mandami testi e immagini: in 48 ore vedi la prima demo funzionante.',
       planLabel: 'Gestione annuale · 350 €/anno',
       planTitle: <>Vuoi cambiare qualcosa? <em>Mi scrivi e lo faccio io.</em></>,
-      planText: 'Per tutto l’anno le modifiche ai contenuti sono incluse: testi, immagini, post, pagine già presenti. Nessun preventivo ogni volta, nessun pannello da imparare. Solo i lavori grossi, come nuove funzioni o un rifacimento, li valutiamo a parte.',
+      planText: 'Per tutto l’anno aggiorno testi, immagini, post e pagine già presenti, senza costi extra. Nuove funzioni e rifacimenti hanno un preventivo a parte.',
       planList: 'Nella gestione è incluso anche',
       cta: 'Chiedimi un preventivo',
       recommended: 'Consigliato',

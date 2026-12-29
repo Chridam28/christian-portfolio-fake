@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     siteName: 'Christian D’Ambrosio',
     title: 'Christian D’Ambrosio — Web designer freelance a Trieste',
     description: 'Siti web su misura per professionisti e piccole attività. Prima demo in 48 ore, nessun anticipo.',
-    images: [{ url: '/og-it.png', width: 1200, height: 630, alt: 'Christian D’Ambrosio — Web designer e sviluppatore freelance' }],
+    images: [{ url: '/og-it.png?v=3', width: 1200, height: 630, alt: 'Christian D’Ambrosio — Web designer e sviluppatore freelance' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Christian D’Ambrosio — Web designer freelance a Trieste',
     description: 'Siti web su misura per professionisti e piccole attività. Prima demo in 48 ore, nessun anticipo.',
-    images: ['/og-it.png'],
+    images: ['/og-it.png?v=3'],
   },
   icons: {
     icon: [

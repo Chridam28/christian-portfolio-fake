@@ -8,7 +8,7 @@ const copy = {
     hero: { eyebrow: 'Contatti / Preventivo', title: 'Scrivimi. Ti rispondo io.', intro: 'Dimmi di cosa ti occupi e cosa ti serve: ti rispondo con una proposta e un prezzo chiaro, senza impegno.' },
     index: 'Contatto diretto',
     title: 'Scegli come preferisci.',
-    text: 'WhatsApp è il più veloce, per email puoi allegare materiali. In ogni caso il messaggio arriva a me.',
+    text: 'WhatsApp è il più veloce, l’email è comoda per mandarmi materiali. Leggo e rispondo sempre io.',
     newTab: 'si apre in una nuova scheda',
     channels: {
       whatsapp: { title: 'Scrivimi su WhatsApp', description: 'Il modo più veloce: bastano due righe e ti rispondo.' },
