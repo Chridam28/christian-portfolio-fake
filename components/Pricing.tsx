@@ -21,8 +21,9 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
       planList: 'The plan also covers',
       cta: 'Get a quote',
       recommended: 'Recommended',
-      launch: 'Launch price',
-      after: (price: string) => `then ${price}`,
+      launch: 'Launch price until 31 March 2027',
+      save: (amount: string) => `Save ${amount}`,
+      after: (price: string) => <>from 1 April <b>{price}</b></>,
       maintenance: '+ €350/year care plan, edits included',
       firstYear: 'First-year total',
       choose: (name: string) => `Choose ${name}`,
@@ -40,8 +41,9 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
       planList: 'Nella gestione è incluso anche',
       cta: 'Chiedimi un preventivo',
       recommended: 'Consigliato',
-      launch: 'Prezzo di lancio',
-      after: (price: string) => `poi ${price}`,
+      launch: 'Prezzo di lancio fino al 31 marzo 2027',
+      save: (amount: string) => `Risparmi ${amount}`,
+      after: (price: string) => <>dal 1° aprile <b>{price}</b></>,
       maintenance: '+ 350 €/anno di gestione, modifiche incluse',
       firstYear: 'Totale primo anno',
       choose: (name: string) => `Scelgo ${name}`,
@@ -66,7 +68,7 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
           {packages.map((item) => (
             <a href={`#pack-${item.id}`} className={item.highlight ? 'is-highlight' : undefined} key={item.id}>
               <span>{item.name}{item.highlight && <small>{t.recommended}</small>}</span>
-              <strong>{item.price}</strong>
+              <span className="pricing-summary-price"><strong>{item.price}</strong>{item.priceAfter && <small>{t.after(item.priceAfter)}</small>}</span>
             </a>
           ))}
         </nav>
@@ -76,7 +78,8 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
             <article className={`pricing-card reveal${item.highlight ? ' is-highlight' : ''}`} id={`pack-${item.id}`} key={item.id}>
               <div className="pricing-name"><h3>{item.name}</h3>{item.highlight && <span className="pricing-badge">{t.recommended}</span>}</div>
               {item.priceAfter && <p className="pricing-launch">{t.launch}</p>}
-              <p className="pricing-price"><strong>{item.price}</strong>{item.priceAfter && <span>{t.after(item.priceAfter)}</span>}</p>
+              <p className="pricing-price"><strong>{item.price}</strong></p>
+              {item.priceAfter && <p className="pricing-saving">{item.saving && <strong>{t.save(item.saving)}</strong>}<span>{t.after(item.priceAfter)}</span></p>}
               <p className="pricing-maintenance">{t.maintenance}</p>
               <p className="pricing-first-year">{t.firstYear}: {item.firstYear}</p>
               <p className="pricing-pitch">{item.pitch}</p>

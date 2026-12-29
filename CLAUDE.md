@@ -28,10 +28,10 @@ Online su https://christiandambrosio.com (hosting Netlify, progetto `sitoportfol
 
 ## Offerta (non cambiare senza chiedere)
 
-- Tre pacchetti a prezzo di lancio: Essenziale (one page) 400 €, Professionale (fino a 5 pagine, **consigliato**) 700 €, Completo (fino a 5 pagine, IT/EN, richiesta di appuntamento) 900 €. Prezzi dopo il lancio: 500, 800 e 1.000 €. Landing page 350 €, fuori dai tre pacchetti.
+- Tre pacchetti a prezzo di lancio: Essenziale (one page) 400 €, Professionale (fino a 5 pagine, **consigliato**) 700 €, Completo (fino a 5 pagine, IT/EN, richiesta di appuntamento) 900 €. Il lancio finisce il **31 marzo 2027**: dal 1° aprile 500, 800 e 1.000 €, da aggiornare in `data/pricing.ts` (togliendo `priceAfter` e `saving`), nelle FAQ e nelle descrizioni delle pagine Servizi. Landing page 350 €, fuori dai tre pacchetti.
 - Gestione annuale: 350 €/anno, uguale per i tre pacchetti.
 - Christian **non scrive i testi**: li sistema (Professionale e Completo) e li traduce e localizza in inglese (Completo).
-- I prezzi "poi ..." sono quelli che si applicano davvero alla fine del lancio: non presentarli come prezzi già praticati, né barrati.
+- I prezzi "dal 1° aprile" sono quelli che si applicano davvero alla fine del lancio: non presentarli come prezzi già praticati, né barrati.
 - La gestione annuale comprende dominio, hosting, backup, HTTPS e **tutte le modifiche ai contenuti** (da mettere in evidenza); i lavori grossi si preventivano a parte.
 - Prima demo funzionante entro 48 ore dall'invio di testi e immagini.
 - Pagamento per intero solo all'accettazione della demo, oppure in 3 rate.

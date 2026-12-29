@@ -5,8 +5,10 @@ export type PricingPackage = {
   name: string;
   /** Launch price, the one charged now. */
   price: string;
-  /** Regular price that applies once the launch offer ends. Leave empty to hide the launch label. */
+  /** Regular price from 1 April 2027, when the launch offer ends. Remove it (and `saving`) to hide the launch label. */
   priceAfter?: string;
+  /** Difference between the regular and the launch price. */
+  saving?: string;
   firstYear: string;
   pitch: string;
   includes: string[];
@@ -27,6 +29,7 @@ const it: PricingContent = {
       name: 'Completo',
       price: '900 €',
       priceAfter: '1.000 €',
+      saving: '100 €',
       firstYear: '1.250 €',
       pitch: 'Per chi lavora anche con clienti stranieri e vuole ricevere richieste di appuntamento dal sito.',
       includes: [
@@ -42,6 +45,7 @@ const it: PricingContent = {
       name: 'Professionale',
       price: '700 €',
       priceAfter: '800 €',
+      saving: '100 €',
       firstYear: '1.050 €',
       pitch: 'Per studi e professionisti con più servizi, che vogliono farsi trovare e scegliere.',
       includes: [
@@ -60,6 +64,7 @@ const it: PricingContent = {
       name: 'Essenziale',
       price: '400 €',
       priceAfter: '500 €',
+      saving: '100 €',
       firstYear: '750 €',
       pitch: 'Per esserci online con una pagina sola, veloce e curata.',
       includes: [
@@ -86,7 +91,7 @@ const it: PricingContent = {
   faqs: [
     {
       question: 'Quanto costa un sito?',
-      answer: 'Ci sono tre pacchetti, a prezzo di lancio: Essenziale (one page) 400 €, Professionale (fino a 5 pagine) 700 €, Completo (fino a 5 pagine in italiano e inglese, con richiesta di appuntamento online) 900 €. La gestione annuale costa 350 € per tutti e tre e comprende dominio, hosting, backup, certificato di sicurezza e tutte le modifiche ai contenuti. Se ti serve solo una landing page, costa 350 €.',
+      answer: 'Ci sono tre pacchetti, a prezzo di lancio fino al 31 marzo 2027: Essenziale (one page) 400 €, Professionale (fino a 5 pagine) 700 €, Completo (fino a 5 pagine in italiano e inglese, con richiesta di appuntamento online) 900 €. Dal 1° aprile 2027 costeranno 500, 800 e 1.000 €. La gestione annuale costa 350 € per tutti e tre e comprende dominio, hosting, backup, certificato di sicurezza e tutte le modifiche ai contenuti. Se ti serve solo una landing page, costa 350 €.',
     },
     {
       question: 'Quando e come si paga?',
@@ -130,6 +135,7 @@ const en: PricingContent = {
       name: 'Complete',
       price: '€900',
       priceAfter: '€1,000',
+      saving: '€100',
       firstYear: '€1,250',
       pitch: 'For businesses that also work with international clients and want to receive appointment requests online.',
       includes: [
@@ -145,6 +151,7 @@ const en: PricingContent = {
       name: 'Professional',
       price: '€700',
       priceAfter: '€800',
+      saving: '€100',
       firstYear: '€1,050',
       pitch: 'For practices and professionals with several services who want to be found and chosen.',
       includes: [
@@ -163,6 +170,7 @@ const en: PricingContent = {
       name: 'Essential',
       price: '€400',
       priceAfter: '€500',
+      saving: '€100',
       firstYear: '€750',
       pitch: 'For getting online with a single page that’s fast and carefully made.',
       includes: [
@@ -189,7 +197,7 @@ const en: PricingContent = {
   faqs: [
     {
       question: 'How much does a website cost?',
-      answer: 'There are three packages, at launch prices: Essential (one page) €400, Professional (up to five pages) €700 and Complete (up to five pages in Italian and English, with online appointment requests) €900. The annual care plan costs €350 for all three and covers the domain name, hosting, backups, the SSL certificate and every content edit you need. If you only need a landing page, it costs €350.',
+      answer: 'There are three packages, at launch prices until 31 March 2027: Essential (one page) €400, Professional (up to five pages) €700 and Complete (up to five pages in Italian and English, with online appointment requests) €900. From 1 April 2027 they will cost €500, €800 and €1,000. The annual care plan costs €350 for all three and covers the domain name, hosting, backups, the SSL certificate and every content edit you need. If you only need a landing page, it costs €350.',
     },
     {
       question: 'When and how do I pay?',
