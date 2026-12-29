@@ -574,6 +574,7 @@ body:has(.contact-start-section) .site-footer { padding-top: clamp(58px, 5vw, 74
 .pricing-card { scroll-margin-top: 24px; }
 .pricing-cta { margin-top: auto; }
 .pricing-summary { display: none; }
+.pricing-toggle { display: none; }
 .landing-note { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 14px; padding: 22px clamp(20px, 3vw, 36px); border: 1px solid var(--line); }
 .landing-note p { margin: 0; color: #3f433e; }
 .landing-note strong { color: var(--ink); }
@@ -611,6 +612,16 @@ body:has(.contact-start-section) .site-footer { padding-top: clamp(58px, 5vw, 74
 .faq-item[open] summary b { transform: rotate(45deg); }
 .faq-item p { max-width: 640px; margin: -6px 0 26px 50px; color: #4f534d; font-size: 1.05rem; }
 .offer-list .section-heading { border-bottom: 0; }
+/* Stacked cards: package contents collapse. Without JavaScript the full list stays visible. */
+@media (max-width: 900px) and (scripting: enabled) {
+  .pricing-toggle { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; margin: 18px 0; padding: 0; border: 0; border-block: 1px solid var(--line); background: none; color: inherit; font: inherit; font-size: 16px; font-weight: 650; text-align: left; cursor: pointer; }
+  .pricing-toggle span { color: var(--accent-dark); font-size: 24px; font-weight: 400; transition: transform .25s ease; }
+  .pricing-toggle[aria-expanded="true"] span { transform: rotate(45deg); }
+  .pricing-card.is-highlight .pricing-toggle { border-color: var(--line-dark); }
+  .pricing-card.is-highlight .pricing-toggle span { color: var(--accent); }
+  .pricing-card .pricing-toggle + ul { margin-top: 0; padding-top: 0; border-top: 0; }
+  .pricing-card .pricing-toggle + ul[data-open="false"] { display: none; }
+}
 @media (max-width: 900px) {
   .pricing-grid { grid-template-columns: 1fr; margin-top: 28px; }
   .pricing-summary { display: grid; margin-top: 40px; border-top: 1px solid var(--line); }

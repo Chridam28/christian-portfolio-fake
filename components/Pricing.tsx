@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PackageDetails } from '@/components/PackageDetails';
 import { pricing } from '@/data/pricing';
 import { whatsappMessageUrl } from '@/data/site';
 import { href, sectionIds, type Lang } from '@/lib/i18n';
@@ -29,6 +30,7 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
       choose: (name: string) => `Choose ${name}`,
       landingCta: 'Ask about a landing page',
       newTab: 'opens WhatsApp in a new tab',
+      includes: 'What’s included',
       summary: 'Packages at a glance',
       faq: 'Read the FAQs',
     }
@@ -49,6 +51,7 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
       choose: (name: string) => `Scelgo ${name}`,
       landingCta: 'Chiedimi una landing',
       newTab: 'apre WhatsApp in una nuova scheda',
+      includes: 'Cosa è incluso',
       summary: 'I pacchetti in breve',
       faq: 'Leggi le domande frequenti',
     };
@@ -83,7 +86,7 @@ export function Pricing({ lang, index, showFaqLink = false }: PricingProps) {
               <p className="pricing-maintenance">{t.maintenance}</p>
               <p className="pricing-first-year">{t.firstYear}: {item.firstYear}</p>
               <p className="pricing-pitch">{item.pitch}</p>
-              <ul>{item.includes.map((line) => <li key={line}>{line}</li>)}</ul>
+              <PackageDetails id={item.id} name={item.name} label={t.includes} items={item.includes} defaultOpen={item.highlight} />
               <a className={`button ${item.highlight ? 'button-accent' : 'button-dark'} pricing-cta`} href={whatsappMessageUrl(item.message)} target="_blank" rel="noopener noreferrer" data-package={item.id} aria-label={`${t.choose(item.name)} (${t.newTab})`}>{t.choose(item.name)} <span aria-hidden="true">↗</span></a>
             </article>
           ))}
