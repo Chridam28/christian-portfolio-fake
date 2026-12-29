@@ -50,7 +50,7 @@ const copy = {
         'Si legge bene sul telefono, da dove ti cerca la maggior parte delle persone.',
       ],
     },
-    about: { index: '06 / Chi sono', title: 'Sono Christian, web designer e sviluppatore a Trieste.', text: 'Seguo il tuo sito dalla grafica alla messa online, fino agli aggiornamenti. Sono anche traduttore professionista: la versione inglese la curo io.', cta: 'Chi sono' },
+    about: { index: 'Chi sono', title: 'Sono Christian, web designer e sviluppatore a Trieste.', text: 'Seguo il tuo sito dalla grafica alla messa online, fino agli aggiornamenti. Sono anche traduttore professionista: la versione inglese la curo io.', cta: 'Chi sono' },
   },
   en: {
     eyebrow: 'Freelance web designer & developer',
@@ -94,7 +94,7 @@ const copy = {
         'It’s easy to read on a phone, where most people will look you up.',
       ],
     },
-    about: { index: '06 / About', title: 'I’m Christian, a web designer and developer based in Trieste.', text: 'I look after your website from design to launch, and through every update. I’m also a professional translator, so I handle both languages myself.', cta: 'About me' },
+    about: { index: 'About', title: 'I’m Christian, a web designer and developer based in Trieste.', text: 'I look after your website from design to launch, and through every update. I’m also a professional translator, so I handle both languages myself.', cta: 'About me' },
   },
 };
 
@@ -153,7 +153,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <ol>{t.reasons.items.map((reason, index) => <li key={reason}><span>{n(index)}</span><p>{reason}</p></li>)}</ol>
       </div></section>
 
-      <section className="about-preview shell"><div className="about-grid reveal"><p className="section-index">{t.about.index}</p><div><h2>{t.about.title}</h2><p>{t.about.text}</p><Link className="button button-dark" href={href('about', lang)}>{t.about.cta} <span aria-hidden="true">↗</span></Link></div><Portrait sizes="(max-width: 580px) 100vw, 420px" /></div></section>
+      <section className="about-preview shell"><div className="about-grid reveal"><p className="section-index"><span className="phone-hidden">06</span><span className="phone-only">05</span> / {t.about.index}</p><div><h2>{t.about.title}</h2><p>{t.about.text}</p><Link className="button button-dark" href={href('about', lang)}>{t.about.cta} <span aria-hidden="true">↗</span></Link></div><Portrait sizes="(max-width: 580px) 180px, 420px" /></div></section>
       <ContactBand lang={lang} />
     </main>
   );

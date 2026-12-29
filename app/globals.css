@@ -809,3 +809,12 @@ h1 em, h2 em, h3 em { letter-spacing: -0.01em; }
 }
 @media (prefers-reduced-motion: reduce) { .cookie-banner { animation: none; } }
 body:has(.cookie-banner) .floating-contact { visibility: hidden; }
+
+/* Shorter home on phones: no decorative hero artwork, no "Why me" section (so About becomes 05), smaller photo */
+.phone-only { display: none; }
+@media (max-width: 580px) {
+  .phone-only { display: inline; }
+  .phone-hidden, .hero-canvas, .reasons-section { display: none; }
+  .about-preview { padding-top: 0; }
+  .about-preview .portrait { width: 180px; }
+}
