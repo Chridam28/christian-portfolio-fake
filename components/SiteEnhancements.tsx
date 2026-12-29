@@ -69,7 +69,7 @@ export function SiteEnhancements() {
 
       if (method) {
         // Key event: someone started a conversation.
-        track('generate_lead', { method, location, page_path: window.location.pathname });
+        track('generate_lead', { method, location, package: link.dataset.package, page_path: window.location.pathname });
         return;
       }
       if (link.closest('.lang-switch')) {

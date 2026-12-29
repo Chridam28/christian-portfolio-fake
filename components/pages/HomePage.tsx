@@ -1,104 +1,100 @@
 import Link from 'next/link';
 import { ContactBand } from '@/components/ContactBand';
+import { Portrait } from '@/components/Portrait';
 import { Pricing } from '@/components/Pricing';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { getProjects } from '@/data/projects';
+import { contactLinks } from '@/data/site';
 import { href, sectionIds, type Lang } from '@/lib/i18n';
 
 const copy = {
   it: {
     eyebrow: 'Web designer e sviluppatore freelance',
     title: <>Siti web su misura. <em>Prima demo in 48&nbsp;ore.</em></>,
-    intro: <>Creo siti per professionisti e piccole attività: chiari, veloci, perfetti da smartphone e pronti per Google. Da 350&nbsp;€, e dopo il lancio le modifiche le faccio io.</>,
+    intro: <>Creo siti chiari e veloci per professionisti e piccole attività, comodi da leggere sul telefono. Paghi solo se la demo ti convince. Dopo il lancio, alle modifiche penso io.</>,
     seeWork: 'Vedi i lavori',
-    quote: 'Chiedimi un preventivo',
-    canvas: { top: 'DEMO IN 48 ORE — DA 350 €', side: 'DESIGN / SVILUPPO / ONLINE', label: 'IL TUO SITO / 01', card: 'Su misura, non da template', small: 'Gestione annuale', big: 'Modifiche incluse' },
+    whatsapp: 'Scrivimi su WhatsApp',
+    newTab: 'si apre in una nuova scheda',
+    canvas: { top: 'DEMO IN 48 ORE — NESSUN ANTICIPO', side: 'DESIGN / SVILUPPO / ONLINE', label: 'IL TUO SITO / 01', card: 'Su misura, non da template', small: 'Gestione annuale', big: 'Modifiche incluse' },
     meta: ['Trieste · Clienti in tutta Italia', 'Disponibile per nuovi progetti', 'Scorri per esplorare'],
     introLabel: 'Approccio',
     introIndex: '00 / In breve',
-    introLead: 'Niente agenzie, niente intermediari.',
-    introText: 'Mi scrivi, ti rispondo io e sono sempre io a costruire e aggiornare il tuo sito.',
-    projects: { eyebrow: '01 / Progetti', title: 'Lavori e demo.', text: 'Quattro siti già online per clienti veri e quattro demo che puoi aprire e provare. Scorri di lato per vederli tutti.', all: 'Tutti i progetti' },
+    introLead: 'Parli sempre con me.',
+    introText: 'Rispondo ai messaggi, costruisco il sito e lo tengo aggiornato.',
+    projects: { eyebrow: '01 / Progetti', title: 'Lavori e demo.', text: 'Quattro siti online e quattro demo da aprire e provare. Scorri di lato per vederli tutti.', all: 'Tutti i progetti' },
     services: {
-      eyebrow: '02 / Servizi', title: <>Cosa posso<br /><em>fare per te.</em></>, text: 'Mi dici cosa ti serve e ti propongo solo quello. Niente funzioni inutili per gonfiare il preventivo.', link: 'Servizi e prezzi',
+      eyebrow: '02 / Servizi', title: <>Cosa posso<br /><em>fare per te.</em></>, text: 'Dimmi cosa ti serve: ti propongo solo quello che ti è utile.', link: 'Servizi e prezzi',
       items: [
-        ['Siti web per la tua attività', 'Chi sei, cosa offri e come contattarti: in una pagina o fino a cinque, anche in inglese. Pronti per Google e per le ricerche con l’AI.'],
-        ['Landing page', 'Una pagina sola per lanciare un servizio, un evento o una promozione e raccogliere contatti.'],
-        ['Modifiche incluse tutto l’anno', 'Con la gestione annuale mi scrivi cosa cambiare e lo faccio io: testi, immagini, post, pagine. Più dominio, hosting e backup.'],
-        ['Rifacimento del tuo sito', 'Hai un sito vecchio, lento o che non ti rappresenta più? Lo rifaccio tenendo quello che funziona.'],
-        ['Prenotazioni online', 'I clienti chiedono disponibilità o prenotano dal sito, senza telefonate avanti e indietro.'],
+        ['Siti web e landing page', 'Per presentare la tua attività o lanciare un evento o una promozione. Anche in inglese.'],
+        ['Rifacimento del tuo sito', 'Il tuo sito è vecchio, lento o non ti rappresenta più? Lo rifaccio e tengo quello che funziona.'],
+        ['Prenotazioni online', 'I clienti chiedono disponibilità o prenotano dal sito, senza doverti telefonare.'],
         ['Strumenti su misura', 'Piccole applicazioni web per sostituire fogli Excel, appunti e passaggi fatti a mano.'],
       ],
     },
     pricingIndex: '03 / Prezzi',
     method: {
-      eyebrow: '04 / Come funziona', title: <>Dal primo messaggio<br />al sito online.</>, text: 'Quattro passaggi, prezzo deciso prima e la prima demo pronta in 48 ore da quando ricevo testi e immagini.',
+      eyebrow: '04 / Come funziona', title: <>Dal primo messaggio<br />al sito online.</>, text: 'Quattro passaggi, con il prezzo deciso prima di iniziare.',
       steps: [
         ['Mi scrivi', 'Mi racconti la tua attività e cosa ti serve. Ti rispondo con una proposta e un prezzo chiaro.'],
         ['Mi mandi il materiale', 'Testi e immagini. Se non sai cosa preparare, ti dico io cosa serve sezione per sezione.'],
-        ['Demo in 48 ore', 'Entro 48 ore dall’invio del materiale vedi la prima versione funzionante. La sistemiamo insieme.'],
-        ['Online e sempre aggiornato', 'Pubblico il sito e, con la gestione annuale, ogni modifica ai contenuti la faccio io.'],
+        ['Demo in 48 ore', 'Entro 48 ore dall’invio del materiale vedi la prima versione funzionante e la sistemiamo insieme.'],
+        ['Online e sempre aggiornato', 'Pubblico il sito. Con la gestione annuale mi occupo anche delle modifiche ai contenuti.'],
       ],
     },
     reasons: {
-      eyebrow: '05 / Perché io', title: <>Cosa cambia<br /><em>in pratica.</em></>, text: 'Lavorare con un freelance vuol dire parlare direttamente con chi costruisce il tuo sito. Ecco cosa ti porti a casa.',
+      eyebrow: '05 / Perché io', title: <>Cosa cambia<br /><em>in pratica.</em></>, text: 'Lavori direttamente con chi progetta, costruisce e aggiorna il tuo sito.',
       items: [
-        'Mi scrivi su WhatsApp e ti rispondo io, non un centralino.',
-        'Prezzi fissi, decisi prima di iniziare. Niente sorprese.',
-        'Prima demo funzionante in 48 ore dall’invio del materiale.',
-        'Ogni sito è disegnato per te, non preso da un template.',
-        'Perfetto da smartphone, da dove ti cerca la maggior parte delle persone.',
-        'Dopo il lancio non sparisco: le modifiche ai contenuti sono incluse.',
+        'Mi scrivi su WhatsApp e ti rispondo io.',
+        'Sai quanto spendi prima di iniziare.',
+        'Il sito è disegnato per la tua attività.',
+        'Si legge bene sul telefono, da dove ti cerca la maggior parte delle persone.',
       ],
     },
-    about: { index: '06 / Chi sono', title: 'Sono Christian, web designer e sviluppatore a Trieste.', text: 'Mi occupo di tutto io: struttura, grafica, sviluppo, messa online e aggiornamenti. Lavoro con professionisti, studi e piccole attività in tutta Italia.', cta: 'Chi sono' },
+    about: { index: 'Chi sono', title: 'Sono Christian, web designer e sviluppatore a Trieste.', text: 'Seguo il tuo sito dalla grafica alla messa online, fino agli aggiornamenti. Sono anche traduttore professionista: la versione inglese la curo io.', cta: 'Chi sono' },
   },
   en: {
     eyebrow: 'Freelance web designer & developer',
     title: <>Custom websites. <em>First demo in 48&nbsp;hours.</em></>,
-    intro: <>I design and build websites for professionals and small businesses: clear, fast, flawless on smartphones and ready for Google. From €350, and once you’re live, I take care of the edits.</>,
+    intro: <>I build clear, fast websites for professionals and small businesses, easy to read on a phone. You only pay if you’re happy with the demo. After launch, I take care of the edits.</>,
     seeWork: 'See my work',
-    quote: 'Get a quote',
-    canvas: { top: 'DEMO IN 48 HOURS — FROM €350', side: 'DESIGN / DEVELOPMENT / LAUNCH', label: 'YOUR WEBSITE / 01', card: 'Custom, not a template', small: 'Annual care plan', big: 'Edits included' },
+    whatsapp: 'Message me on WhatsApp',
+    newTab: 'opens in a new tab',
+    canvas: { top: 'DEMO IN 48 HOURS — NO DEPOSIT', side: 'DESIGN / DEVELOPMENT / LAUNCH', label: 'YOUR WEBSITE / 01', card: 'Custom, not a template', small: 'Annual care plan', big: 'Edits included' },
     meta: ['Trieste, Italy · Working remotely', 'Available for new projects', 'Scroll to explore'],
     introLabel: 'Approach',
     introIndex: '00 / In short',
-    introLead: 'No agencies, no middlemen.',
-    introText: 'You message me, I reply, and I’m the one who builds and updates your website.',
-    projects: { eyebrow: '01 / Work', title: 'Work and demos.', text: 'Four websites already live for real clients and four demos you can open and try. Scroll sideways to see them all.', all: 'All projects' },
+    introLead: 'You always deal with me.',
+    introText: 'I answer your messages, build your website and keep it up to date.',
+    projects: { eyebrow: '01 / Work', title: 'Work and demos.', text: 'Four live websites and four demos to open and try. Scroll sideways to see them all.', all: 'All projects' },
     services: {
-      eyebrow: '02 / Services', title: <>What I can<br /><em>do for you.</em></>, text: 'Tell me what you need and I’ll propose exactly that. No unnecessary features to pad out the quote.', link: 'Services and pricing',
+      eyebrow: '02 / Services', title: <>What I can<br /><em>do for you.</em></>, text: 'Tell me what you need and I’ll only suggest what’s useful to you.', link: 'Services and pricing',
       items: [
-        ['Websites for your business', 'Who you are, what you offer and how to reach you: on one page or up to five, in Italian and English. Ready for Google and for AI-powered search.'],
-        ['Landing pages', 'A single page to launch a service, an event or a promotion and collect enquiries.'],
-        ['Edits included all year', 'With the annual care plan, you tell me what to change and I do it: copy, images, posts, pages. Plus domain name, hosting and backups.'],
+        ['Websites and landing pages', 'To present your business or launch an event or a promotion. In Italian and English.'],
         ['Redesigning your website', 'Is your site outdated, slow or no longer a good fit? I’ll rebuild it and keep what works.'],
-        ['Online booking', 'Clients check availability or book through your website, with no back-and-forth phone calls.'],
+        ['Online booking', 'Clients check availability or book through your website, without having to call you.'],
         ['Custom tools', 'Small web apps to replace spreadsheets, scattered notes and manual steps.'],
       ],
     },
     pricingIndex: '03 / Pricing',
     method: {
-      eyebrow: '04 / How it works', title: <>From first message<br />to live website.</>, text: 'Four steps, a price agreed upfront and your first demo ready within 48 hours of receiving your copy and images.',
+      eyebrow: '04 / How it works', title: <>From first message<br />to live website.</>, text: 'Four steps, with the price agreed before we start.',
       steps: [
         ['You get in touch', 'Tell me about your business and what you need. I’ll reply with a proposal and a clear price.'],
         ['You send the material', 'Copy and images. If you’re not sure what to prepare, I’ll tell you what’s needed, section by section.'],
-        ['Demo in 48 hours', 'Within 48 hours of receiving your material, you’ll see the first working version. We refine it together.'],
-        ['Live and always up to date', 'I publish your website and, with the care plan, I handle every content edit.'],
+        ['Demo in 48 hours', 'Within 48 hours of receiving your material, you’ll see the first working version, and we refine it together.'],
+        ['Live and always up to date', 'I publish your website. With the care plan, I also handle every content edit.'],
       ],
     },
     reasons: {
-      eyebrow: '05 / Why me', title: <>What it means<br /><em>in practice.</em></>, text: 'Working with a freelancer means talking directly to the person who builds your website. Here’s what you get.',
+      eyebrow: '05 / Why me', title: <>What it means<br /><em>in practice.</em></>, text: 'You work directly with the person who designs, builds and updates your website.',
       items: [
-        'Message me on WhatsApp and you’ll hear back from me, not a call centre.',
-        'Fixed prices, agreed before we start. No surprises.',
-        'First working demo within 48 hours of receiving your material.',
-        'Every website is designed for you, not lifted from a template.',
-        'Flawless on smartphones, where most people will look you up.',
-        'I don’t disappear after launch: content edits are included.',
+        'Message me on WhatsApp and I’ll reply myself.',
+        'You know what you’ll spend before we start.',
+        'Your website is designed around your business.',
+        'It’s easy to read on a phone, where most people will look you up.',
       ],
     },
-    about: { index: '06 / About', title: 'I’m Christian, a web designer and developer based in Trieste.', text: 'I handle everything myself: structure, design, development, launch and updates. I work remotely with professionals, practices and small businesses.', cta: 'About me' },
+    about: { index: 'About', title: 'I’m Christian, a web designer and developer based in Trieste.', text: 'I look after your website from design to launch, and through every update. I’m also a professional translator, so I handle both languages myself.', cta: 'About me' },
   },
 };
 
@@ -115,8 +111,8 @@ export function HomePage({ lang }: { lang: Lang }) {
             <h1>{t.title}</h1>
             <p className="hero-intro">{t.intro}</p>
             <div className="hero-actions">
-              <a className="button button-accent" href={`#${sectionIds.projects[lang]}`}>{t.seeWork} <span aria-hidden="true">↓</span></a>
-              <Link className="button button-ghost" href={href('contact', lang)}>{t.quote} <span aria-hidden="true">↗</span></Link>
+              <a className="button button-accent" href={contactLinks(lang).whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`${t.whatsapp} (${t.newTab})`}>{t.whatsapp} <span aria-hidden="true">↗</span></a>
+              <a className="button button-ghost" href={`#${sectionIds.projects[lang]}`}>{t.seeWork} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div className="hero-canvas" aria-hidden="true">
@@ -157,7 +153,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <ol>{t.reasons.items.map((reason, index) => <li key={reason}><span>{n(index)}</span><p>{reason}</p></li>)}</ol>
       </div></section>
 
-      <section className="about-preview shell"><div className="about-grid reveal"><p className="section-index">{t.about.index}</p><div><h2>{t.about.title}</h2><p>{t.about.text}</p><Link className="button button-dark" href={href('about', lang)}>{t.about.cta} <span aria-hidden="true">↗</span></Link></div><div className="about-signature" aria-hidden="true"><span>CD</span><i /></div></div></section>
+      <section className="about-preview shell"><div className="about-grid reveal"><p className="section-index"><span className="phone-hidden">06</span><span className="phone-only">05</span> / {t.about.index}</p><div><h2>{t.about.title}</h2><p>{t.about.text}</p><Link className="button button-dark" href={href('about', lang)}>{t.about.cta} <span aria-hidden="true">↗</span></Link></div><Portrait sizes="(max-width: 580px) 180px, 420px" /></div></section>
       <ContactBand lang={lang} />
     </main>
   );
