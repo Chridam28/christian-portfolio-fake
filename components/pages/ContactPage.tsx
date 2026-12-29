@@ -17,7 +17,7 @@ const copy = {
     },
     startEyebrow: 'Cosa scrivermi',
     startTitle: 'Bastano tre informazioni.',
-    steps: ['Di cosa ti occupi e dove lavori.', 'Cosa ti serve: landing page, sito one page, multipagina o altro.', 'Se hai già un sito, dei testi o delle immagini da usare.'],
+    steps: ['Di cosa ti occupi e dove lavori.', 'Cosa ti serve: pacchetto Essenziale, Professionale o Completo, una landing page o altro.', 'Se hai già un sito, dei testi o delle immagini da usare.'],
   },
   en: {
     hero: { eyebrow: 'Contact / Quote', title: 'Message me. I’ll reply myself.', intro: 'Tell me what you do and what you need: I’ll get back to you with a proposal and a clear price, with no obligation.' },
@@ -32,7 +32,7 @@ const copy = {
     },
     startEyebrow: 'What to tell me',
     startTitle: 'Three things are enough.',
-    steps: ['What you do and where you’re based.', 'What you need: a landing page, a one-page or multi-page website, or something else.', 'Whether you already have a website, copy or images to use.'],
+    steps: ['What you do and where you’re based.', 'What you need: the Essential, Professional or Complete package, a landing page, or something else.', 'Whether you already have a website, copy or images to use.'],
   },
 };
 

@@ -27,6 +27,11 @@ export function whatsappUrl(value: string) {
   return `https://wa.me/${value.replace(/\D/g, '')}`;
 }
 
+/** WhatsApp link with a custom pre-filled message (e.g. the chosen package). */
+export function whatsappMessageUrl(message: string) {
+  return `${whatsappUrl(contactWhatsapp)}?text=${encodeURIComponent(message)}`;
+}
+
 export function contactLinks(lang: Lang) {
   return {
     email: `mailto:${contactEmail}`,

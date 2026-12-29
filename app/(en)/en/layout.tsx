@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     default: 'Christian D’Ambrosio — Freelance web designer in Trieste, Italy',
     template: '%s — Christian D’Ambrosio',
   },
-  description: 'Custom websites for professionals and small businesses, designed and built in Trieste, Italy. From €350, first demo within 48 hours, edits included with the annual care plan.',
+  description: 'Custom websites for professionals and small businesses, designed and built in Trieste, Italy. First demo within 48 hours, no deposit, edits included with the annual care plan.',
   openGraph: {
     type: 'website',
     locale: 'en_GB',
@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     url: '/en/',
     siteName: 'Christian D’Ambrosio',
     title: 'Christian D’Ambrosio — Freelance web designer in Trieste, Italy',
-    description: 'Custom websites for professionals and small businesses. From €350, first demo within 48 hours.',
+    description: 'Custom websites for professionals and small businesses. First demo within 48 hours, no deposit.',
     images: [{ url: '/og-en.png', width: 1200, height: 630, alt: 'Christian D’Ambrosio — Freelance web designer and developer' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Christian D’Ambrosio — Freelance web designer in Trieste, Italy',
-    description: 'Custom websites for professionals and small businesses. From €350, first demo within 48 hours.',
+    description: 'Custom websites for professionals and small businesses. First demo within 48 hours, no deposit.',
     images: ['/og-en.png'],
   },
 };
