@@ -4,6 +4,7 @@ import { Portrait } from '@/components/Portrait';
 import { Pricing } from '@/components/Pricing';
 import { ProjectGallery } from '@/components/ProjectGallery';
 import { getProjects } from '@/data/projects';
+import { contactLinks } from '@/data/site';
 import { href, sectionIds, type Lang } from '@/lib/i18n';
 
 const copy = {
@@ -12,7 +13,8 @@ const copy = {
     title: <>Siti web su misura. <em>Prima demo in 48&nbsp;ore.</em></>,
     intro: <>Creo siti chiari e veloci per professionisti e piccole attività, comodi da leggere sul telefono. Paghi solo se la demo ti convince. Dopo il lancio, alle modifiche penso io.</>,
     seeWork: 'Vedi i lavori',
-    quote: 'Chiedimi un preventivo',
+    whatsapp: 'Scrivimi su WhatsApp',
+    newTab: 'si apre in una nuova scheda',
     canvas: { top: 'DEMO IN 48 ORE — NESSUN ANTICIPO', side: 'DESIGN / SVILUPPO / ONLINE', label: 'IL TUO SITO / 01', card: 'Su misura, non da template', small: 'Gestione annuale', big: 'Modifiche incluse' },
     meta: ['Trieste · Clienti in tutta Italia', 'Disponibile per nuovi progetti', 'Scorri per esplorare'],
     introLabel: 'Approccio',
@@ -23,9 +25,7 @@ const copy = {
     services: {
       eyebrow: '02 / Servizi', title: <>Cosa posso<br /><em>fare per te.</em></>, text: 'Dimmi cosa ti serve: ti propongo solo quello che ti è utile.', link: 'Servizi e prezzi',
       items: [
-        ['Siti web per la tua attività', 'Chi sei, cosa offri e come contattarti, in una pagina o fino a cinque. Anche in inglese.'],
-        ['Landing page', 'Una pagina sola per lanciare un servizio, un evento o una promozione e raccogliere contatti.'],
-        ['Modifiche incluse tutto l’anno', 'Con la gestione annuale mi scrivi cosa cambiare e lo faccio io: testi, immagini, post e pagine. Dominio, hosting e backup sono compresi.'],
+        ['Siti web e landing page', 'Per presentare la tua attività o lanciare un evento o una promozione. Anche in inglese.'],
         ['Rifacimento del tuo sito', 'Il tuo sito è vecchio, lento o non ti rappresenta più? Lo rifaccio e tengo quello che funziona.'],
         ['Prenotazioni online', 'I clienti chiedono disponibilità o prenotano dal sito, senza doverti telefonare.'],
         ['Strumenti su misura', 'Piccole applicazioni web per sostituire fogli Excel, appunti e passaggi fatti a mano.'],
@@ -57,7 +57,8 @@ const copy = {
     title: <>Custom websites. <em>First demo in 48&nbsp;hours.</em></>,
     intro: <>I build clear, fast websites for professionals and small businesses, easy to read on a phone. You only pay if you’re happy with the demo. After launch, I take care of the edits.</>,
     seeWork: 'See my work',
-    quote: 'Get a quote',
+    whatsapp: 'Message me on WhatsApp',
+    newTab: 'opens in a new tab',
     canvas: { top: 'DEMO IN 48 HOURS — NO DEPOSIT', side: 'DESIGN / DEVELOPMENT / LAUNCH', label: 'YOUR WEBSITE / 01', card: 'Custom, not a template', small: 'Annual care plan', big: 'Edits included' },
     meta: ['Trieste, Italy · Working remotely', 'Available for new projects', 'Scroll to explore'],
     introLabel: 'Approach',
@@ -68,9 +69,7 @@ const copy = {
     services: {
       eyebrow: '02 / Services', title: <>What I can<br /><em>do for you.</em></>, text: 'Tell me what you need and I’ll only suggest what’s useful to you.', link: 'Services and pricing',
       items: [
-        ['Websites for your business', 'Who you are, what you offer and how to reach you, on one page or up to five. In English too.'],
-        ['Landing pages', 'A single page to launch a service, an event or a promotion and collect enquiries.'],
-        ['Edits included all year', 'With the annual care plan, you tell me what to change and I do it: copy, images, posts and pages. Domain name, hosting and backups are included.'],
+        ['Websites and landing pages', 'To present your business or launch an event or a promotion. In Italian and English.'],
         ['Redesigning your website', 'Is your site outdated, slow or no longer a good fit? I’ll rebuild it and keep what works.'],
         ['Online booking', 'Clients check availability or book through your website, without having to call you.'],
         ['Custom tools', 'Small web apps to replace spreadsheets, scattered notes and manual steps.'],
@@ -112,8 +111,8 @@ export function HomePage({ lang }: { lang: Lang }) {
             <h1>{t.title}</h1>
             <p className="hero-intro">{t.intro}</p>
             <div className="hero-actions">
-              <a className="button button-accent" href={`#${sectionIds.projects[lang]}`}>{t.seeWork} <span aria-hidden="true">↓</span></a>
-              <Link className="button button-ghost" href={href('contact', lang)}>{t.quote} <span aria-hidden="true">↗</span></Link>
+              <a className="button button-accent" href={contactLinks(lang).whatsapp} target="_blank" rel="noopener noreferrer" aria-label={`${t.whatsapp} (${t.newTab})`}>{t.whatsapp} <span aria-hidden="true">↗</span></a>
+              <a className="button button-ghost" href={`#${sectionIds.projects[lang]}`}>{t.seeWork} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
           <div className="hero-canvas" aria-hidden="true">

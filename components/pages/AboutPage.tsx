@@ -16,7 +16,7 @@ const copy = {
     ],
     values: ['Ti ascolto prima di proporti qualcosa', 'Progetto prima per lo smartphone', 'Ti spiego ogni scelta in parole semplici', 'Dopo il lancio resto a disposizione'],
     areasTitle: 'Con chi lavoro',
-    areas: ['Professionisti sanitari', 'Consulenti e studi', 'Attività locali', 'Hospitality', 'Mondo animale', 'Sport e organizzazioni', 'Piccole imprese', 'Strumenti interni'],
+    areas: ['Professionisti sanitari', 'Consulenti e studi', 'Attività locali', 'Hospitality', 'Sport e organizzazioni', 'Piccole imprese'],
   },
   en: {
     hero: { eyebrow: 'About / Christian', title: 'Hi, I’m Christian.', intro: 'I’m a freelance web designer and developer based in Trieste, Italy. I build websites for professionals and small businesses.', meta: 'Trieste, Italy · Working remotely' },
@@ -30,7 +30,7 @@ const copy = {
     ],
     values: ['I listen before I propose anything', 'I design for smartphones first', 'I explain every choice in plain language', 'I’m still here after launch'],
     areasTitle: 'Who I work with',
-    areas: ['Healthcare professionals', 'Consultants and practices', 'Local businesses', 'Hospitality', 'Pets and animal care', 'Sport and organisations', 'Small businesses', 'Internal tools'],
+    areas: ['Healthcare professionals', 'Consultants and practices', 'Local businesses', 'Hospitality', 'Sport and organisations', 'Small businesses'],
   },
 };
 

@@ -365,7 +365,7 @@ img { display: block; max-width: 100%; }
 .values-panel li:last-child { border-bottom: 1px solid var(--line); }
 .values-panel li span { color: var(--accent-dark); font: 10px ui-monospace, monospace; }
 .working-area { padding-block: clamp(90px, 11vw, 150px); background: var(--ink); color: var(--ivory); }
-.working-grid { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 50px; border-top: 1px solid var(--line-dark); border-left: 1px solid var(--line-dark); }
+.working-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 50px; border-top: 1px solid var(--line-dark); border-left: 1px solid var(--line-dark); }
 .working-grid > div { min-height: 180px; padding: 20px; border-right: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
 .working-grid span { color: var(--accent); font: 9px ui-monospace, monospace; }
 .working-grid p { margin: 70px 0 0; font-size: 1.2rem; }
@@ -518,6 +518,7 @@ body:has(.contact-start-section) .site-footer { padding-top: clamp(58px, 5vw, 74
   .demo-window { width: 90%; height: 76%; }
   .demo-phone { right: 3%; width: 29%; }
   .services-heading h2, .reasons-grid h2 { font-size: clamp(3.2rem, 15vw, 5rem); }
+  .service-row { grid-template-columns: 34px 1fr auto; gap: 12px; padding: 24px 0; }
   .method-grid { grid-template-columns: 1fr; }
   .method-card { min-height: 0; }
   .method-card-top { margin-bottom: 28px; }
